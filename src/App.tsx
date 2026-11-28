@@ -4,6 +4,7 @@ import { Sparkles } from 'lucide-react'
 import { Navbar, type NavView } from './components/ui/Navbar'
 import { Footer } from './components/ui/Footer'
 import { CartDrawer } from './components/ui/CartDrawer'
+import { AmbientVideo } from './components/ui/AmbientVideo'
 import { AssistanceButton } from './components/ui/AssistanceButton'
 import { Toast } from './components/ui/Toast'
 import { HomePage } from './components/pages/HomePage'
@@ -465,6 +466,7 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="flex min-h-screen flex-col bg-ivory">
+        <AmbientVideo />
         {usingFallback && (
           <div
             role="status"
