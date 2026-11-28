@@ -9,9 +9,10 @@ const reducedMotionQuery = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /**
- * A quiet, site-wide sunset layer. It sits above page backgrounds but below
- * navigation and dialogs, so every route gets the same atmosphere without
- * intercepting a single click.
+ * The sunset is the boutique's ground, not a tint. It fills the viewport on
+ * every route at native opacity behind the editorial content, which uses
+ * softly translucent surfaces so the movie stays visible without getting in
+ * the way of a single click.
  */
 export const AmbientVideo: React.FC = () => {
   const [reducedMotion, setReducedMotion] = React.useState(reducedMotionQuery)
@@ -35,7 +36,7 @@ export const AmbientVideo: React.FC = () => {
         return
       }
       void video.play().catch(() => {
-        // Autoplay can be blocked by the browser; the poster remains visible.
+        // Autoplay can be blocked; the poster remains as a full-frame image.
       })
     }
 
@@ -45,17 +46,17 @@ export const AmbientVideo: React.FC = () => {
   }, [reducedMotion])
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
+    <div className="pointer-events-none fixed inset-0 z-[-1] overflow-hidden" aria-hidden="true">
       {reducedMotion ? (
         <img
           src={posterSrc}
           alt=""
-          className="absolute inset-0 h-full w-full object-cover opacity-[0.08] mix-blend-multiply"
+          className="absolute inset-0 h-full w-full object-cover"
         />
       ) : (
         <video
           ref={videoRef}
-          className="absolute inset-0 h-full w-full object-cover opacity-[0.14] mix-blend-multiply"
+          className="absolute inset-0 h-full w-full object-cover"
           poster={posterSrc}
           autoPlay
           muted

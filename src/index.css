@@ -55,12 +55,17 @@
   --z-toast: 100;
   --z-cursor: 120;
 
-  /* Background variations */
-  --bg-warm: linear-gradient(145deg, #FFFDF9 0%, #FBF7F2 55%, #F7F0E7 100%);
-  --bg-sky: radial-gradient(circle at 15% 20%, rgba(34, 199, 214, 0.14), transparent 45%), #FBF7F2;
-  --bg-blush: radial-gradient(circle at 85% 25%, rgba(198, 40, 40, 0.09), transparent 42%), #FFFDF9;
+  /* Ambient sunset ground. Section surfaces keep a light ivory veil so the
+     movie is genuinely visible while editorial type stays comfortable. */
+  --surface-veil: rgba(255, 253, 249, 0.58);
+  --hero-veil: rgba(255, 253, 249, 0.36);
+
+  /* Background variations — translucent so the sunset ground stays visible. */
+  --bg-warm: linear-gradient(145deg, rgba(255, 253, 249, 0.72) 0%, rgba(251, 247, 242, 0.60) 55%, rgba(247, 240, 231, 0.54) 100%);
+  --bg-sky: radial-gradient(circle at 15% 20%, rgba(34, 199, 214, 0.14), transparent 45%), var(--surface-veil);
+  --bg-blush: radial-gradient(circle at 85% 25%, rgba(198, 40, 40, 0.09), transparent 42%), var(--surface-veil);
   --bg-cocoa: linear-gradient(150deg, #795548 0%, #5E4238 100%);
-  --bg-editorial: radial-gradient(circle at 12% 18%, rgba(34, 199, 214, 0.10), transparent 40%), radial-gradient(circle at 88% 82%, rgba(198, 40, 40, 0.07), transparent 38%), #FFFDF9;
+  --bg-editorial: radial-gradient(circle at 12% 18%, rgba(34, 199, 214, 0.10), transparent 40%), radial-gradient(circle at 88% 82%, rgba(198, 40, 40, 0.07), transparent 38%), var(--surface-veil);
 
   /* Typography — a deliberate editorial scale. clamp() keeps headings
      expressive on large screens and composed on small ones. */
@@ -225,15 +230,24 @@
       radial-gradient(circle at 88% 82%, rgba(198, 40, 40, 0.05), transparent 38%);
   }
 
+  /* Every editorial surface lets the sunset through. Cards, image frames and
+     form fields keep their own solid backgrounds, so detail never gets lost. */
+  .bg-ivory,
+  .bg-cream,
+  .bg-paper-texture {
+    background-color: var(--surface-veil);
+  }
+
   .bg-warm { background: var(--bg-warm); }
   .bg-sky-soft { background: var(--bg-sky); }
   .bg-blush-soft { background: var(--bg-blush); }
   .bg-cocoa { background: var(--bg-cocoa); }
   .bg-editorial { background: var(--bg-editorial); }
 
-  /* Hero ground: warm ivory with one quiet cyan wash behind the copy. */
+  /* Hero ground: a lighter veil so the sunset reads at its strongest where
+     the boutique first meets the visitor. */
   .bg-hero {
-    background-color: var(--color-ivory);
+    background-color: var(--hero-veil);
     background-image: linear-gradient(
       100deg,
       rgba(34, 199, 214, 0.075) 0%,
